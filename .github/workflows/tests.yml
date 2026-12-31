@@ -1,0 +1,25 @@
+name: Python and C# parity
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 'true'
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build the C# example
+        run: dotnet build HullWhite.csproj --warnaserror
+      - name: Check prices, calibration, Monte Carlo and hedge parity
+        run: python -m unittest -v
